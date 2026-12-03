@@ -1,107 +1,148 @@
+<div align="center">
+
+<svg width="760" height="210" viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Planetarious — Interactive Open-Source Planetarium">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="100%" r="100%">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" x2="1">
+      <stop stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="210" rx="22" fill="url(#sky)"/>
+  <g fill="#e2e8f0">
+    <circle cx="38" cy="46" r="1.2"/><circle cx="94" cy="74" r="1"/><circle cx="142" cy="31" r="1.5"/><circle cx="211" cy="62" r="1"/><circle cx="273" cy="35" r="1.2"/><circle cx="348" cy="58" r="1"/><circle cx="431" cy="29" r="1.4"/><circle cx="502" cy="67" r="1"/><circle cx="586" cy="38" r="1.3"/><circle cx="664" cy="72" r="1"/><circle cx="718" cy="35" r="1.5"/><circle cx="69" cy="142" r="1"/><circle cx="125" cy="174" r="1.3"/><circle cx="196" cy="126" r="1"/><circle cx="259" cy="158" r="1.4"/><circle cx="626" cy="155" r="1.2"/><circle cx="695" cy="125" r="1"/>
+  </g>
+  <g fill="#38bdf8"><circle cx="126" cy="102" r="2.2"/><circle cx="610" cy="112" r="2.2"/><circle cx="337" cy="155" r="1.8"/></g>
+  <g fill="#c084fc"><circle cx="223" cy="184" r="1.8"/><circle cx="548" cy="177" r="1.8"/><circle cx="488" cy="96" r="1.5"/></g>
+  <text x="380" y="106" text-anchor="middle" fill="url(#title)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="54" font-weight="800" letter-spacing="4">PLANETARIOUS</text>
+  <text x="380" y="145" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" letter-spacing="2">INTERACTIVE OPEN-SOURCE PLANETARIUM</text>
+  <g stroke="#38bdf8" stroke-width="1.2" opacity="0.7"><path d="M126 102 L223 184 L337 155 L488 96 L610 112" fill="none"/></g>
+  <circle cx="380" cy="184" r="14" fill="#facc15" opacity="0.9"/>
+  <circle cx="380" cy="184" r="20" fill="none" stroke="#facc15" stroke-width="1.5" opacity="0.35"/>
+</svg>
+
 # 🌌 Planetarious
 
-### ✨ An open, interactive web planetarium for exploring the sky
+### Look up, explore the sky, and discover the universe around you.
 
-[![🌐 Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Planetarious-38bdf8?style=for-the-badge)](https://bloxdworld-code.github.io/Planetarious/)
-[![⚙️ Built with Vite](https://img.shields.io/badge/⚙️_Built_with-Vite-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-[![🔵 TypeScript](https://img.shields.io/badge/🔵_TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![🌐 Open Planetarious](https://img.shields.io/badge/🌐-Open%20Planetarious-38bdf8?style=for-the-badge)](https://planetarious.github.io/)
+[![⚡ Built with Vite](https://img.shields.io/badge/⚡-Built%20with%20Vite-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![🟦 TypeScript](https://img.shields.io/badge/🟦-TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-Planetarious is a full-screen, interactive sky map that turns your browser into a virtual observatory. 🪐 Explore stars, constellations, planets, and the Sun and Moon while traveling through time or changing your observer location.
-
----
-
-## 🚀 Live Experience
-
-### 🌐 **[Open Planetarious](https://bloxdworld-code.github.io/Planetarious/)**
-
-No telescope required — just open the page and look up! 🔭
+</div>
 
 ---
 
-## 🧭 Features
+## ✨ The Experience
 
-- 🌠 **4,500 generated background stars** plus named star positions
-- ⭐ **Named star inspection** with magnitude, azimuth, and altitude
-- 🛰️ **Solar-system objects**: Sun, Moon, Mercury, Venus, Mars, Jupiter, and Saturn
-- 🔗 **Constellation lines** for Orion, Ursa Major, Cassiopeia, Cygnus, and seasonal triangles
-- 🧭 **Azimuth / altitude grid** with adaptive scale labels
-- 🗺️ **Stereographic sky projection** focused on your chosen view
-- 📍 **Custom latitude and longitude** settings
-- 📡 **Browser geolocation support** for an instant local sky
-- 🕰️ **Interactive time controls** for past, present, and future views
-- 🔍 **Mouse-wheel, hold-button, and pinch zoom**
-- 🖱️ **Drag-to-pan** navigation
-- ☀️ **Dynamic atmosphere and daylight rendering**
-- 🏷️ **Optional labels, constellation lines, grid, and atmosphere**
-- 🪐 **Saturn ring rendering** at closer zoom levels
-- 📱 **Responsive canvas interface** for desktop and touch devices
+**Planetarious** is a full-screen, browser-based sky map that brings an observatory to any device. Explore stars, constellations, planets, meteor radiants, deep-sky objects, and the Moon and Sun while traveling through time.
+
+> 🛰️ No telescope, account, or installation is required for the live experience.
 
 ---
 
-## 🎮 How to Use
+## 🔭 Explore the Sky
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🌠 Objects
+
+- 3,500+ generated background stars
+- Named stars with magnitude, azimuth, and altitude
+- Sun, Moon, Mercury, Venus, Mars, Jupiter, and Saturn
+- Deep-sky galaxies, nebulae, and clusters
+- Constellation lines and major seasonal patterns
+- Nearby meteor shower radiants
+
+</td>
+<td width="50%" valign="top">
+
+### 🧭 Controls
+
+- Drag or swipe to pan the sky
+- Zoom with controls, wheel, or pinch
+- Search stars, planets, and deep-sky objects
+- Inspect objects with a single click
+- Pause, rewind, accelerate, or jump to the present
+- Change or share the observing location
+
+</td>
+</tr>
+</table>
+
+### ☀️ Atmosphere-aware rendering
+
+The canvas adapts to the current date, observing location, daylight level, and twilight stage. It also includes dynamic horizons, compass directions, FOV readouts, an animated Moon, and adjustable display layers.
+
+---
+
+## 🎮 Quick Controls
 
 | Action | Control |
-|---|---|
-| 🖱️ Explore the sky | Drag the canvas |
-| 🔍 Zoom in or out | Use `+` / `−`, the scroll wheel, or pinch gestures |
-| 🔄 Reset zoom | Click **1x** |
-| 🏷️ Inspect an object | Click a star or planet |
-| ⏸️ Pause time | Click **Pause / Play** |
-| ⏪ Move backward | Click `<<` |
-| ⏩ Move forward | Click `>>` |
-| 🕒 Return to the present | Click **Now** |
-| 📍 Set an observing location | Enter latitude and longitude |
-| 📡 Use your current location | Click **GPS** |
-| 🌌 Toggle displays | Use the Grid, Constellations, Labels, and Atmosphere buttons |
+|:--|:--|
+| 🖱️ Move the view | Drag the canvas |
+| 🔍 Change magnification | `+`, `−`, scroll wheel, or pinch |
+| 🎯 Inspect an object | Click a star, planet, or deep-sky marker |
+| 🔎 Search the catalog | Use the top search field |
+| ⏸️ Pause or resume | **Pause / Play** |
+| ⏪ Travel backward | Click `<<` |
+| ⏩ Travel forward | Click `>>` |
+| 🕒 Return to now | Click **Now** |
+| ⬆️ Look overhead | Click **Zenith** |
+| 📍 Set a location | Enter coordinates or choose a preset |
+| 📡 Use GPS | Click **GPS** |
+| 📸 Capture the view | Click **Snapshot** |
+| 🔗 Share the sky | Click **Share** |
 
 ---
 
-## 🛠️ Technology
+## 🛠️ Built With
 
-- **🟦 TypeScript** — astronomy calculations and application logic
-- **🎨 HTML Canvas** — real-time sky rendering
-- **💅 CSS** — responsive controls and polished HUD
-- **⚡ Vite** — development server and production builds
-- **🚀 GitHub Actions** — automated GitHub Pages deployment
+- 🟦 **TypeScript** — calculations and application behavior
+- 🎨 **HTML Canvas** — real-time sky rendering
+- 💅 **CSS** — controls, panels, and the responsive HUD
+- ⚡ **Vite** — development and optimized static builds
+- 🚀 **GitHub Actions** — automated GitHub Pages deployment
 
-The project deliberately uses lightweight, client-side calculations and generated star data instead of a large external catalog dependency. 🌍
+Planetarious uses lightweight, client-side astronomy calculations and generated data instead of a large external catalog dependency.
 
 ---
 
-## 🧪 Getting Started
+## 🚀 Run Locally
 
-### ✅ Prerequisites
+### Requirements
 
-- Node.js 20 or newer
-- npm
+- 🟢 Node.js 20 or newer
+- 📦 npm
 
-### 📦 Install
+### Install and start
 
 ```bash
 npm install
-```
-
-### 💻 Start the development server
-
-```bash
 npm run dev
 ```
 
-Vite will print a local address, usually:
+Vite will usually serve the project at:
 
 ```text
 http://localhost:5173
 ```
 
-### 🏗️ Create a production build
+### Build for production
 
 ```bash
 npm run build
 ```
 
-The optimized static site is written to the `dist/` directory. 📁
+The optimized static site is written to `dist/`.
 
-### 👀 Preview the build
+### Preview a build
 
 ```bash
 npm run preview
@@ -113,74 +154,60 @@ npm run preview
 
 ```text
 Planetarious/
-├── .github/workflows/deploy.yml  # 🚀 GitHub Pages deployment
+├── .github/workflows/deploy.yml  🚀 Pages deployment
 ├── src/
-│   ├── astro.ts                  # 🧮 Astronomy and projection math
-│   ├── catalog.ts                # ⭐ Stars and constellation data
-│   ├── main.ts                   # 🎮 Rendering and interaction
-│   └── style.css                 # 🎨 Interface styling
-├── index.html                    # 🏠 Page and HUD structure
-├── package.json                  # 📦 Scripts and dependencies
-├── tsconfig.json                 # 🟦 TypeScript configuration
-└── vite.config.ts                # ⚡ Vite build configuration
+│   ├── astro.ts                  🧮 Astronomy and projection math
+│   ├── catalog.ts                ⭐ Stars and constellation data
+│   ├── main.ts                   🎮 Rendering and interactions
+│   └── style.css                 🎨 Interface styling
+├── index.html                    🏠 Canvas and HUD structure
+├── package.json                  📦 Scripts and dependencies
+├── tsconfig.json                 🟦 TypeScript configuration
+└── vite.config.ts                ⚡ Vite build configuration
 ```
 
 ---
 
-## 🔭 Astronomy Implementation
-
-Planetarious includes:
+## 🧮 Astronomy Features
 
 - 📅 Julian-date conversion
-- 🌍 Local sidereal time calculations
-- 🔄 Right ascension / declination to altitude / azimuth conversion
-- 🗺️ Stereographic projection for the sky canvas
-- 🪐 Low-precision orbital calculations for the Moon and naked-eye planets
-- 🌅 Daylight and horizon rendering
+- 🌍 Local sidereal time
+- 🔄 Right ascension and declination conversion
+- 🗺️ Stereographic sky projection
+- 🪐 Low-precision orbital calculations for solar-system bodies
+- 🌅 Moon phase, daylight, horizon, and twilight calculations
+- 🌠 Meteor shower peak and radiant data
 
-> The orbital models are intended for an engaging, educational visual experience rather than high-precision scientific surveying. 🧑‍🔬
+> Planetarious is designed as an educational and visual exploration tool. Orbital models are intentionally lightweight rather than intended for scientific surveying.
 
 ---
 
 ## 🌐 Deployment
 
-Every push to `main` automatically:
+A push to `main` automatically:
 
 1. 📥 Checks out the repository
-2. 🟢 Installs Node.js 20
-3. 📦 Installs npm dependencies
-4. 🧪 Typechecks and builds the app
-5. 📤 Uploads the `dist` directory
-6. 🚀 Publishes it to GitHub Pages
+2. 🟢 Configures Node.js
+3. 📦 Installs dependencies
+4. 🧪 Typechecks and builds the project
+5. 📤 Uploads `dist/`
+6. 🚀 Deploys it to GitHub Pages
 
-Deployment can also be started manually with **Run workflow** in the GitHub Actions tab. ✅
+The workflow can also be started manually from the **Actions** tab.
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are always welcome! 💖
+Contributions are welcome! 💖
 
 1. 🍴 Fork the repository
 2. 🌿 Create a feature branch
-3. ✨ Make your changes
+3. ✨ Make an improvement
 4. 🧪 Run `npm run build`
 5. 📬 Open a pull request
 
-Ideas, bug reports, design improvements, and astronomy enhancements are all appreciated. 🌟
-
----
-
-## 🧭 Future Ideas
-
-- 🌙 Moon phase details
-- 🧭 Compass and viewing-direction helpers
-- 🌌 Deep-sky object catalog
-- 🔎 Search for named stars and objects
-- 🌠 Meteor shower timelines
-- 🌗 More advanced twilight and atmospheric effects
-- 🌍 Additional observational locations
-- 📸 Screenshot and sharing tools
+Bug reports, accessibility ideas, UI improvements, astronomy enhancements, and new catalog features are all appreciated.
 
 ---
 
@@ -190,6 +217,10 @@ No license has been specified for this repository yet. Please check with the rep
 
 ---
 
-<p align="center">
-  <strong>🌌 Look up. Explore the sky. Discover Planetarious. ✨</strong>
-</p>
+<div align="center">
+
+### 🌌 Keep looking up.
+
+**Planetarious — explore the night sky from anywhere.** ✨
+
+</div>
