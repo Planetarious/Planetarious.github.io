@@ -1,0 +1,19 @@
+{
+  "name": "Planetarious — Interactive Web Planetarium",
+  "short_name": "Planetarious",
+  "description": "Zero-dependency interactive classroom planetarium and stargazing guide.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#03060c",
+  "theme_color": "#0a101c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
