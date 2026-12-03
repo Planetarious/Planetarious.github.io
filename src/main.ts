@@ -51,7 +51,7 @@ const state = {
   showConstellations: true,
   showDso: true,
   showLabels: true,
-  showAtmosphere: true,
+  showAtmosphere: false,
   selectedName: ''
 };
 
