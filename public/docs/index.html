@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentation — Planetarious Web Planetarium</title>
+    <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #03060c;
+        color: #e2e8f0;
+        font-family: system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        padding-bottom: 60px;
+      }
+      header {
+        background: rgba(10, 16, 28, 0.9);
+        border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+        padding: 16px 24px;
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(10px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 10;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        font-size: 14px;
+        color: #7dd3fc;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand img {
+        width: 24px;
+        height: 24px;
+      }
+      a.launch-btn {
+        background: rgba(14, 116, 144, 0.75);
+        color: #f0f9ff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid #38bdf8;
+        transition: background 0.15s;
+      }
+      a.launch-btn:hover {
+        background: rgba(14, 116, 144, 1);
+      }
+      main {
+        max-width: 820px;
+        margin: 36px auto 0;
+        padding: 0 20px;
+      }
+      h1 {
+        font-size: 30px;
+        color: #f8fafc;
+        margin-bottom: 10px;
+      }
+      .subtitle {
+        font-size: 15px;
+        color: #94a3b8;
+        margin-bottom: 32px;
+      }
+      h2 {
+        font-size: 19px;
+        color: #7dd3fc;
+        margin-top: 32px;
+        margin-bottom: 12px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      }
+      p {
+        margin-bottom: 14px;
+        color: #cbd5e1;
+        font-size: 14px;
+      }
+      ul {
+        margin-left: 20px;
+        margin-bottom: 18px;
+        color: #cbd5e1;
+        font-size: 14px;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      strong {
+        color: #f8fafc;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .card {
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .card h3 {
+        font-size: 15px;
+        color: #bae6fd;
+        margin-bottom: 6px;
+      }
+      .card p {
+        font-size: 13px;
+        margin-bottom: 0;
+        color: #94a3b8;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        font-size: 13px;
+      }
+      th, td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      }
+      th {
+        color: #7dd3fc;
+        background: rgba(15, 23, 42, 0.85);
+      }
+      code {
+        background: rgba(30, 41, 59, 0.9);
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: #a5f3fc;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="../icon.svg" alt="Planetarious Logo" />
+        <span>PLANETARIOUS DOCS</span>
+      </div>
+      <a class="launch-btn" href="../">🔭 Open Sky Map</a>
+    </header>
+
+    <main>
+      <h1>Planetarious User & Classroom Guide</h1>
+      <p class="subtitle">
+        An open-source, zero-dependency interactive web planetarium designed for students, teachers, and stargazers.
+      </p>
+
+      <h2>1. Navigating the Night Sky</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>🖱️ Pan & Look Around</h3>
+          <p>Click and drag anywhere on the sky (or swipe on a touchscreen) to rotate your view across all 360° of azimuth and up to the zenith.</p>
+        </div>
+        <div class="card">
+          <h3>🔭 Deep Telescope Zoom</h3>
+          <p>Use the <strong>+</strong> and <strong>−</strong> buttons, scroll your mouse wheel, or pinch with two fingers to zoom down to a ~2° eyepiece view.</p>
+        </div>
+        <div class="card">
+          <h3>🔎 Instant Object Search</h3>
+          <p>Type any star, planet, or Messier object (like <code>Saturn</code>, <code>Sirius</code>, or <code>M42</code>) in the top search bar to jump straight to it.</p>
+        </div>
+        <div class="card">
+          <h3>🧭 Compass & Zenith</h3>
+          <p>Check the top-left compass badge for your live heading and altitude, or click <strong>⬆ Zenith</strong> to look straight overhead.</p>
+        </div>
+      </div>
+
+      <h2>2. Understanding the Sky Panels</h2>
+      <ul>
+        <li><strong>Object Inspector:</strong> Click any star, planet, Moon, or dashed deep-sky marker to see its apparent magnitude, compass direction (Azimuth), height above the horizon (Altitude), and science facts.</li>
+        <li><strong>🌙 Moon Phase Card:</strong> Shows the Moon's current phase name, percentage illuminated, age in days, and whether it is currently visible above your horizon.</li>
+        <li><strong>🌠 Meteor Shower Timeline:</strong> Tracks the nearest major annual meteor shower (Perseids, Geminids, Leonids, etc.) and provides a <strong>Jump to Peak Night</strong> button that sets the clock and aims at the shower's radiant.</li>
+        <li><strong>🌗 Twilight Indicator:</strong> Automatically updates between Daylight, Civil Twilight (0° to −6°), Nautical Twilight (−6° to −12°), Astronomical Twilight (−12° to −18°), and Astronomical Night.</li>
+      </ul>
+
+      <h2>3. Time & Location Controls</h2>
+      <ul>
+        <li><strong>Time Travel:</strong> Use <code>&lt;&lt;</code> and <code>&gt;&gt;</code> to fast-forward or rewind time, <strong>Pause</strong> to freeze the sky, and <strong>Now</strong> to return to the real-time clock.</li>
+        <li><strong>Observational Locations:</strong> Pick world observatories from the dropdown (Prince Albert, Mauna Kea, Atacama Desert, Greenwich, Tokyo, Sydney, South Pole), type custom Latitude/Longitude coordinates, or click <strong>GPS</strong> to use your device's real location.</li>
+        <li><strong>📸 Snapshot & 🔗 Share:</strong> Save a PNG image of your sky view or copy a direct URL that preserves your exact location, time, and viewing direction.</li>
+      </ul>
+
+      <h2>4. Classroom Activity Ideas (Grade 5 Science)</h2>
+      <ul>
+        <li><strong>Hemisphere Flip:</strong> Switch the location from <em>Prince Albert, Canada</em> to <em>Sydney, Australia</em> and notice how Polaris disappears below the horizon while constellations turn upside down.</li>
+        <li><strong>Earth's Rotation:</strong> Click <code>&gt;&gt;</code> twice and watch how stars rise in the East, arc across the South, and set in the West while Polaris stays nearly stationary in the North.</li>
+        <li><strong>Tracking the Moon:</strong> Jump forward 1 day at a time to watch the Moon's phase grow from Waxing Crescent to Full Moon and see how its position shifts against the background stars.</li>
+      </ul>
+
+      <h2>5. Technical Architecture</h2>
+      <p>
+        Planetarious runs with <strong>zero external runtime libraries</strong>—no Three.js or heavy WebGL frameworks.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Technology</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Graphics Engine</strong></td>
+            <td>HTML5 <code>&lt;canvas&gt;</code> 2D API</td>
+            <td>Draws stars, planets, Moon phases, constellations, and atmospheric gradients at 60 FPS.</td>
+          </tr>
+          <tr>
+            <td><strong>Astronomy Engine</strong></td>
+            <td>Pure TypeScript (<code>src/astro.ts</code>)</td>
+            <td>Computes Julian Date, Local Sidereal Time, Alt/Az transforms, stereographic projection, and Keplerian orbits.</td>
+          </tr>
+          <tr>
+            <td><strong>Star & DSO Data</strong></td>
+            <td>Pure TypeScript (<code>src/catalog.ts</code>)</td>
+            <td>Real J2000 coordinates for 39 bright stars, 9 Messier objects, and 7 meteor shower radiants.</td>
+          </tr>
+          <tr>
+            <td><strong>Build & Hosting</strong></td>
+            <td>Vite + GitHub Actions</td>
+            <td>Strict TypeScript compilation deployed over HTTPS to GitHub Pages.</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>
