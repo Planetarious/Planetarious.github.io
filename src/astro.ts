@@ -202,7 +202,11 @@ export function getSolarSystemBodies(jd: number): SolarSystemBody[] {
     { name: 'Venus', N: 76.6799 + 2.46590e-5 * d, i: 3.3946, w: 54.8910 + 1.38374e-5 * d, a: 0.723330, e: 0.006773, M: 48.0052 + 1.6021302244 * d, mag: -4.1, color: '#fef08a', radiusPx: 5.5, description: 'Brightest planet; thick CO₂ clouds' },
     { name: 'Mars', N: 49.5574 + 2.11081e-5 * d, i: 1.8497, w: 286.5016 + 2.92961e-5 * d, a: 1.523688, e: 0.093405, M: 18.6021 + 0.5240207766 * d, mag: 0.7, color: '#fb7185', radiusPx: 4.5, description: 'The Red Planet; home to Olympus Mons' },
     { name: 'Jupiter', N: 100.4542 + 2.76854e-5 * d, i: 1.3030, w: 273.8777 + 1.64505e-5 * d, a: 5.20256, e: 0.048498, M: 19.8950 + 0.0830853001 * d, mag: -2.2, color: '#fed7aa', radiusPx: 6, description: 'Largest gas giant; 95+ known moons' },
-    { name: 'Saturn', N: 113.6634 + 2.38980e-5 * d, i: 2.4886, w: 339.3939 + 2.97661e-5 * d, a: 9.55475, e: 0.055546, M: 316.9670 + 0.0334442282 * d, mag: 0.6, color: '#fde68a', radiusPx: 5.5, description: 'Gas giant famous for its icy ring system' }
+    { name: 'Saturn', N: 113.6634 + 2.38980e-5 * d, i: 2.4886, w: 339.3939 + 2.97661e-5 * d, a: 9.55475, e: 0.055546, M: 316.9670 + 0.0334442282 * d, mag: 0.6, color: '#fde68a', radiusPx: 5.5, description: 'Gas giant famous for its icy ring system' },
+    { name: 'Uranus', N: 74.0005 + 1.3978e-5 * d, i: 0.7733, w: 96.6612 + 3.0565e-5 * d, a: 19.18171, e: 0.047318, M: 142.5905 + 0.011725806 * d, mag: 5.7, color: '#a5f3fc', radiusPx: 4.5, description: 'Ice giant that rotates tilted on its side (98°)' },
+    { name: 'Neptune', N: 131.7806 + 3.0173e-5 * d, i: 1.7700, w: 272.8461 - 6.027e-6 * d, a: 30.05826, e: 0.008606, M: 260.2471 + 0.005995147 * d, mag: 7.8, color: '#3b82f6', radiusPx: 4.5, description: 'Windiest ice giant; deep blue methane atmosphere' },
+    { name: 'Pluto', N: 110.299 + 1.1e-6 * d, i: 17.16, w: 113.834, a: 39.482, e: 0.2488, M: 14.53 + 0.00397 * d, mag: 14.4, color: '#d6d3d1', radiusPx: 3.5, description: 'Dwarf planet in the Kuiper Belt with heart-shaped Tombaugh Regio' }
+
   ];
 
   for (const p of planets) {
