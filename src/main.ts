@@ -198,7 +198,11 @@ function getSearchCatalog(): SearchEntry[] {
     { name: 'Venus', label: 'Venus • Planet', isBody: true, zoomTarget: 1800 },
     { name: 'Mars', label: 'Mars • Planet', isBody: true, zoomTarget: 2200 },
     { name: 'Jupiter', label: 'Jupiter • Planet', isBody: true, zoomTarget: 2400 },
-    { name: 'Saturn', label: 'Saturn • Planet', isBody: true, zoomTarget: 2600 }
+    { name: 'Saturn', label: 'Saturn • Planet', isBody: true, zoomTarget: 2600 },
+    { name: 'Uranus', label: 'Uranus • Ice Giant Planet', isBody: true, zoomTarget: 3200 },
+    { name: 'Neptune', label: 'Neptune • Ice Giant Planet', isBody: true, zoomTarget: 3600 },
+    { name: 'Pluto', label: 'Pluto • Dwarf Planet', isBody: true, zoomTarget: 4200 }
+
   ];
   for (const s of NAMED_STARS) {
     if (s.name) list.push({ name: s.name, label: `${s.name} • Star (Mag ${s.mag})`, ra: s.ra, dec: s.dec, zoomTarget: 900 });
