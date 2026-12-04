@@ -25,7 +25,7 @@
   <circle cx="380" cy="184" r="20" fill="none" stroke="#facc15" stroke-width="1.5" opacity="0.35"/>
 </svg>
 
-# 🌌 Planetarious
+# <img src="public/icon.svg" align="center" hieght="60" width="60"> Planetarious
 
 ### Look up, explore the sky, and discover the universe around you.
 
