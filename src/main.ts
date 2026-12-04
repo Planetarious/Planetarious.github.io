@@ -17,9 +17,11 @@ import {
   NAMED_STARS,
   Star
 } from './catalog';
+import { generateSolarSystemTextures } from './textures';
 
 const canvas = document.getElementById('sky') as HTMLCanvasElement;
 const ctx = canvas.getContext('2d')!;
+const bodyTextures = generateSolarSystemTextures();
 
 interface HitTarget {
   name: string;
@@ -176,7 +178,6 @@ function handleSelect(px: number, py: number) {
     info.textContent = 'Click any star, planet, or deep-sky object to inspect';
   }
 }
-// Search & Jump to Object
 const searchInput = document.getElementById('search-input') as HTMLInputElement;
 const searchResults = document.getElementById('search-results')!;
 
@@ -191,16 +192,16 @@ interface SearchEntry {
 
 function getSearchCatalog(): SearchEntry[] {
   const list: SearchEntry[] = [
-    { name: 'Sun', label: 'Sun • Star', isBody: true, zoomTarget: 900 },
-    { name: 'Moon', label: 'Moon • Satellite', isBody: true, zoomTarget: 1600 },
-    { name: 'Mercury', label: 'Mercury • Planet', isBody: true, zoomTarget: 1200 },
-    { name: 'Venus', label: 'Venus • Planet', isBody: true, zoomTarget: 1200 },
-    { name: 'Mars', label: 'Mars • Planet', isBody: true, zoomTarget: 1400 },
-    { name: 'Jupiter', label: 'Jupiter • Planet', isBody: true, zoomTarget: 1600 },
-    { name: 'Saturn', label: 'Saturn • Planet', isBody: true, zoomTarget: 1800 }
+    { name: 'Sun', label: 'Sun • Star', isBody: true, zoomTarget: 1400 },
+    { name: 'Moon', label: 'Moon • Satellite', isBody: true, zoomTarget: 2200 },
+    { name: 'Mercury', label: 'Mercury • Planet', isBody: true, zoomTarget: 1800 },
+    { name: 'Venus', label: 'Venus • Planet', isBody: true, zoomTarget: 1800 },
+    { name: 'Mars', label: 'Mars • Planet', isBody: true, zoomTarget: 2200 },
+    { name: 'Jupiter', label: 'Jupiter • Planet', isBody: true, zoomTarget: 2400 },
+    { name: 'Saturn', label: 'Saturn • Planet', isBody: true, zoomTarget: 2600 }
   ];
   for (const s of NAMED_STARS) {
-    if (s.name) list.push({ name: s.name, label: `${s.name} • Star (Mag ${s.mag})`, ra: s.ra, dec: s.dec, zoomTarget: 850 });
+    if (s.name) list.push({ name: s.name, label: `${s.name} • Star (Mag ${s.mag})`, ra: s.ra, dec: s.dec, zoomTarget: 900 });
   }
   for (const d of DEEP_SKY_OBJECTS) {
     list.push({ name: `${d.name} (${d.commonName})`, label: `${d.name} • ${d.commonName} (${d.type})`, ra: d.ra, dec: d.dec, zoomTarget: 1500 });
@@ -250,7 +251,6 @@ searchInput.addEventListener('input', () => {
   }
   searchResults.classList.remove('hidden');
 });
-// Screenshot & Share Tools
 document.getElementById('btn-shot')!.addEventListener('click', () => {
   const link = document.createElement('a');
   const dateStr = new Date(state.simTime).toISOString().slice(0, 10);
@@ -275,9 +275,9 @@ document.getElementById('btn-share')!.addEventListener('click', async () => {
   }, 2000);
 });
 
-// HUD Toggles & Location Inputs
 function bindToggle(id: string, key: 'showGrid' | 'showConstellations' | 'showDso' | 'showLabels' | 'showAtmosphere') {
   const btn = document.getElementById(id)!;
+  btn.classList.toggle('active', state[key]);
   btn.addEventListener('click', () => {
     state[key] = !state[key];
     btn.classList.toggle('active', state[key]);
@@ -346,7 +346,6 @@ document.getElementById('btn-gps')!.addEventListener('click', () => {
   });
 });
 
-// Meteor Shower Timeline Helper
 function getNearestMeteorShower(date: Date) {
   const year = date.getUTCFullYear();
   let best = METEOR_SHOWERS[0];
@@ -554,15 +553,41 @@ function render(now: number) {
 
     const r = Math.max(0.7, (5.4 - star.mag) * 0.58 * starSizeBoost);
     ctx.globalAlpha = starAlpha;
-    ctx.fillStyle = star.color;
+
+    // Halo et aigrettes de diffraction sur les étoiles brillantes
+    if (star.mag < 2.2) {
+      const glowR = r * 4.2;
+      const halo = ctx.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, glowR);
+      halo.addColorStop(0, star.color);
+      halo.addColorStop(0.35, star.color + '66');
+      halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, glowR, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (star.mag < 1.3 || zoomRatio > 1.8) {
+        ctx.strokeStyle = star.color + '88';
+        ctx.lineWidth = 0.9;
+        const spikeLen = r * 5.5;
+        ctx.beginPath();
+        ctx.moveTo(p.x - spikeLen, p.y);
+        ctx.lineTo(p.x + spikeLen, p.y);
+        ctx.moveTo(p.x, p.y - spikeLen);
+        ctx.lineTo(p.x, p.y + spikeLen);
+        ctx.stroke();
+      }
+    }
+
+    ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, r * 0.85, 0, Math.PI * 2);
     ctx.fill();
 
     if (star.name && state.showLabels && star.mag < labelMagLimit) {
       ctx.fillStyle = 'rgba(226, 232, 240, 0.88)';
       ctx.font = '11px system-ui, sans-serif';
-      ctx.fillText(star.name, p.x + r + 4, p.y + 3);
+      ctx.fillText(star.name, p.x + r + 5, p.y + 3);
     }
   }
   ctx.globalAlpha = 1;
@@ -642,7 +667,8 @@ function render(now: number) {
     }
   }
 
-  const bodyScale = Math.min(4.5, 1 + Math.log2(Math.max(1, zoomRatio)) * 0.55);
+  // Corps du système solaire avec textures procédurales
+  const bodyScale = Math.min(6.5, 1 + Math.log2(Math.max(1, zoomRatio)) * 0.72);
 
   for (const body of bodies) {
     const hz = raDecToAltAz(body.ra, body.dec, state.lat, lst);
@@ -665,21 +691,28 @@ function render(now: number) {
     if (hz.alt < -2 && state.showAtmosphere) continue;
 
     const radius = body.radiusPx * bodyScale;
+    const tex = bodyTextures[body.name];
 
-    if (body.name === 'Moon') {
-      ctx.fillStyle = '#1e293b';
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-      ctx.fill();
+    if (tex) {
+      const drawSize = body.name === 'Saturn' ? radius * 5.2 : radius * 2.2;
+      ctx.drawImage(tex, p.x - drawSize / 2, p.y - drawSize / 2, drawSize, drawSize);
 
-      ctx.fillStyle = '#f8fafc';
-      ctx.beginPath();
-      const startAngle = moonPhase.isWaxing ? -Math.PI / 2 : Math.PI / 2;
-      const endAngle = moonPhase.isWaxing ? Math.PI / 2 : -Math.PI / 2;
-      ctx.arc(p.x, p.y, radius, startAngle, endAngle);
-      const terminatorWidth = Math.cos(moonPhase.phaseFraction * 2 * Math.PI) * radius;
-      ctx.ellipse(p.x, p.y, Math.abs(terminatorWidth), radius, 0, endAngle, startAngle, terminatorWidth > 0);
-      ctx.fill();
+      if (body.name === 'Moon') {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, radius * 0.96, 0, Math.PI * 2);
+        ctx.clip();
+
+        ctx.fillStyle = 'rgba(3, 6, 14, 0.86)';
+        ctx.beginPath();
+        const startAngle = moonPhase.isWaxing ? Math.PI / 2 : -Math.PI / 2;
+        const endAngle = moonPhase.isWaxing ? -Math.PI / 2 : Math.PI / 2;
+        ctx.arc(p.x, p.y, radius, startAngle, endAngle);
+        const terminatorWidth = Math.cos(moonPhase.phaseFraction * 2 * Math.PI) * radius;
+        ctx.ellipse(p.x, p.y, Math.abs(terminatorWidth), radius, 0, endAngle, startAngle, terminatorWidth < 0);
+        ctx.fill();
+        ctx.restore();
+      }
     } else {
       ctx.fillStyle = body.color;
       ctx.beginPath();
@@ -687,21 +720,15 @@ function render(now: number) {
       ctx.fill();
     }
 
-    if (body.name === 'Saturn' && zoomRatio > 1.8) {
-      ctx.strokeStyle = 'rgba(253, 230, 138, 0.75)';
-      ctx.lineWidth = Math.max(1.2, radius * 0.22);
-      ctx.beginPath();
-      ctx.ellipse(p.x, p.y, radius * 2.2, radius * 0.75, -0.35, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
     if (state.showLabels) {
       ctx.fillStyle = '#fde68a';
       ctx.font = '600 12px system-ui, sans-serif';
-      ctx.fillText(body.name, p.x + radius + 6, p.y + 4);
+      const labelOffset = body.name === 'Saturn' ? radius * 2.2 : radius + 6;
+      ctx.fillText(body.name, p.x + labelOffset, p.y + 4);
     }
   }
 
+  // Horizon et repères cardinaux
   if (state.showAtmosphere) {
     ctx.fillStyle = '#050b14';
     ctx.beginPath();
@@ -723,26 +750,27 @@ function render(now: number) {
       ctx.closePath();
       ctx.fill();
     }
-
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    let started = false;
-    for (let az = 0; az <= 360; az += 2) {
-      const p = projectSky(az, 0, state.centerAz, state.centerAlt, state.fovScale, w, h);
-      if (p.visible) {
-        if (!started) {
-          ctx.moveTo(p.x, p.y);
-          started = true;
-        } else {
-          ctx.lineTo(p.x, p.y);
-        }
-      } else {
-        started = false;
-      }
-    }
-    ctx.stroke();
   }
+
+  // Ligne d'horizon légère toujours visible
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  let horizonStarted = false;
+  for (let az = 0; az <= 360; az += 2) {
+    const p = projectSky(az, 0, state.centerAz, state.centerAlt, state.fovScale, w, h);
+    if (p.visible) {
+      if (!horizonStarted) {
+        ctx.moveTo(p.x, p.y);
+        horizonStarted = true;
+      } else {
+        ctx.lineTo(p.x, p.y);
+      }
+    } else {
+      horizonStarted = false;
+    }
+  }
+  ctx.stroke();
 
   const compassPoints = [
     { label: 'N', az: 0, major: true },
@@ -779,12 +807,10 @@ function render(now: number) {
       ctx.strokeStyle = '#f43f5e';
       ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.arc(sel.x, sel.y, 15, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-  }
-
-  requestAnimationFrame(render);
+      ctx.arc(sel.x, sel.y, 16, 0, Math.PI * 2);
+ctx.stroke(); 
+} 
 }
-
+requestAnimationFrame(render); 
+}
 requestAnimationFrame(render);
