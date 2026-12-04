@@ -88,16 +88,18 @@
       <ul>
         <li><strong>Time Travel:</strong> Use <code>&lt;&lt;</code> and <code>&gt;&gt;</code> to rewind or fast-forward time, <strong>Pause</strong> to freeze Earth's rotation, and <strong>Now</strong> to snap back to the live clock.</li>
         <li><strong>Observational Presets &amp; GPS:</strong> Defaults to <strong>Prince Albert, Canada (53.2° N, 105.7° W)</strong>, with quick presets for Mauna Kea, Atacama Desert, Greenwich, Tokyo, Sydney, Reykjavik, the South Pole, or live device <strong>GPS</strong>.</li>
-        <li><strong>📸 Snapshot &amp; 🔗 Share:</strong> Export a PNG screenshot of your sky view or copy a URL encoding your exact location, timestamp, zoom, and viewing direction.</li>
+        <li><strong><svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>
+</svg> Snapshot &amp; 🔗 Share:</strong> Export a PNG screenshot of your sky view or copy a URL encoding your exact location, timestamp, zoom, and viewing direction.</li>
         <li><strong>📲 Installable PWA:</strong> Install Planetarious directly onto your Chromebook, tablet, or phone home screen for full-screen stargazing.</li>
       </ul>
 
       <h2>5. Using <code>planetarious.js</code> in Your Own Projects</h2>
       <p>
-        Planetarious exposes its core astronomy engine as a free, zero-dependency ES module at <code>https://github.io</code>. You can try it live on the <a class="inline-link" href="../tester.html">Library Tester page</a> or import it into any website:
+        Planetarious exposes its core astronomy engine as a free, zero-dependency ES module at <code>https://planetarious.github.io</code>. You can try it live on the <a class="inline-link" href="../tester.html">Library Tester page</a> or import it into any website:
       </p>
       <pre>&lt;script type="module"&gt;
-  import { observeSky, getCompassDirection } from 'https://github.io';
+  import { observeSky, getCompassDirection } from 'https://planetarious.github.io';
 
   const sky = observeSky({ lat: 53.2, lon: -105.7 });
   console.log('Twilight:', sky.twilight.stage);
