@@ -69,6 +69,85 @@ function resize() {
 }
 window.addEventListener('resize', resize);
 resize();
+// Bulletproof PNG Space-Glove Cursor Generator (works on Chrome, Edge, Firefox, Safari & Chromebooks)
+function applySpaceCursors() {
+  const makeGlovePng = (grabbing: boolean) => {
+    const c = document.createElement('canvas');
+    c.width = 32;
+    c.height = 32;
+    const g = c.getContext('2d')!;
+
+    g.translate(16, 16);
+    g.rotate(grabbing ? -0.2 : -0.32);
+    g.translate(-16, -16);
+
+    // Blue astronaut wrist cuff
+    g.fillStyle = '#0284c7';
+    g.strokeStyle = '#e0f2fe';
+    g.lineWidth = 1.6;
+    g.beginPath();
+    g.roundRect(10, 21, 12, 6, 2);
+    g.fill();
+    g.stroke();
+
+    // Gold cuff indicator dot
+    g.fillStyle = '#fde047';
+    g.beginPath();
+    g.arc(16, 24, 1.5, 0, Math.PI * 2);
+    g.fill();
+
+    // White pressurized space glove
+    g.fillStyle = '#f8fafc';
+    g.strokeStyle = '#38bdf8';
+    g.lineWidth = 1.7;
+
+    if (!grabbing) {
+      // Open pointing/hovering glove
+      g.beginPath();
+      g.roundRect(10, 9, 4, 12, 2);
+      g.roundRect(14, 7, 4, 14, 2);
+      g.roundRect(18, 9, 4, 12, 2);
+      g.roundRect(9, 14, 14, 8, 4);
+      g.fill();
+      g.stroke();
+    } else {
+      // Closed grabbing glove
+      g.beginPath();
+      g.roundRect(9, 12, 14, 10, 4.5);
+      g.fill();
+      g.stroke();
+
+      g.beginPath();
+      g.moveTo(13, 12);
+      g.lineTo(13, 17);
+      g.moveTo(16, 12);
+      g.lineTo(16, 17);
+      g.moveTo(19, 12);
+      g.lineTo(19, 17);
+      g.stroke();
+    }
+
+    return c.toDataURL('image/png');
+  };
+
+  const openUrl = `url("${makeGlovePng(false)}") 14 8, grab`;
+  const grabUrl = `url("${makeGlovePng(true)}") 16 16, grabbing`;
+
+  document.body.style.cursor = openUrl;
+  canvas.style.cursor = openUrl;
+
+  canvas.addEventListener('pointerdown', () => {
+    document.body.style.cursor = grabUrl;
+    canvas.style.cursor = grabUrl;
+  });
+  window.addEventListener('pointerup', () => {
+    document.body.style.cursor = openUrl;
+    canvas.style.cursor = openUrl;
+  });
+}
+
+applySpaceCursors();
+
 function applyZoom(factor: number) {
   state.fovScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, state.fovScale * factor));
 }
