@@ -29,7 +29,7 @@
 
 ### Look up, explore the sky, and discover the universe around you.
 
-[![🌐 Open Planetarious](https://img.shields.io/badge/🌐-Open%20Planetarious-38bdf8?style=for-the-badge)](https://planetarious.github.io/) [![⚡ Built with Vite](https://img.shields.io/badge/⚡-Built%20with%20Vite-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/) [![🟦 TypeScript](https://img.shields.io/badge/🟦-TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![🌐 Open Planetarious](https://img.shields.io/badge/🌐-Open%20Planetarious-38bdf8?style=for-the-badge)](https://planetarious.github.io/) [![⚡ Built with Vite](https://img.shields.io/badge/⚡-Built%20with%20Vite-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/) [![ TypeScript](https://img.shields.io/badge/🟦-TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 </div>
 
