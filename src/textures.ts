@@ -293,6 +293,95 @@ export function generateSolarSystemTextures(): BodyTextureMap {
 
     textures['Saturn'] = c;
   }
+  // 8. URANUS — Pale cyan ice giant with subtle vertical ring tilt
+  {
+    const [c, ctx] = createOffscreen(size);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(half, half, r, 0, Math.PI * 2);
+    ctx.clip();
+
+    const grad = ctx.createRadialGradient(half - r * 0.25, half - r * 0.25, r * 0.1, half, half, r);
+    grad.addColorStop(0, '#ecfeff');
+    grad.addColorStop(0.65, '#67e8f9');
+    grad.addColorStop(1, '#0e7490');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+    ctx.restore();
+
+    // Faint vertical ring
+    ctx.strokeStyle = 'rgba(165, 243, 252, 0.35)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(half, half, r * 0.28, r * 1.03, 0.18, 0, Math.PI * 2);
+    ctx.stroke();
+
+    textures['Uranus'] = c;
+  }
+
+  // 9. NEPTUNE — Deep cobalt blue with high-altitude white methane streaks
+  {
+    const [c, ctx] = createOffscreen(size);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(half, half, r, 0, Math.PI * 2);
+    ctx.clip();
+
+    const grad = ctx.createRadialGradient(half - r * 0.25, half - r * 0.25, r * 0.1, half, half, r);
+    grad.addColorStop(0, '#60a5fa');
+    grad.addColorStop(0.6, '#2563eb');
+    grad.addColorStop(1, '#172554');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+
+    // Great Dark Spot & white cirrus clouds
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
+    ctx.beginPath();
+    ctx.ellipse(half - 18, half + 14, 20, 11, -0.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(248, 250, 252, 0.55)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(half - 45, half - 22);
+    ctx.lineTo(half + 38, half - 18);
+    ctx.stroke();
+
+    ctx.restore();
+    textures['Neptune'] = c;
+  }
+
+  // 10. PLUTO — Icy tan-gray dwarf planet with bright "Heart" (Tombaugh Regio)
+  {
+    const [c, ctx] = createOffscreen(size);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(half, half, r, 0, Math.PI * 2);
+    ctx.clip();
+
+    const grad = ctx.createRadialGradient(half - r * 0.25, half - r * 0.25, r * 0.1, half, half, r);
+    grad.addColorStop(0, '#e7e5e4');
+    grad.addColorStop(0.65, '#a8a29e');
+    grad.addColorStop(1, '#44403c');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+
+    // Dark Cthulhu Macula band
+    ctx.fillStyle = 'rgba(68, 64, 60, 0.45)';
+    ctx.beginPath();
+    ctx.ellipse(half - 20, half + 28, 52, 18, -0.15, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bright nitrogen-ice "Heart" (Tombaugh Regio)
+    ctx.fillStyle = 'rgba(250, 250, 249, 0.72)';
+    ctx.beginPath();
+    ctx.arc(half + 12, half + 8, 22, 0, Math.PI * 2);
+    ctx.arc(half + 32, half + 10, 18, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+    textures['Pluto'] = c;
+  }
 
   return textures;
 }
