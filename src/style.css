@@ -220,3 +220,71 @@ input[type="number"] {
   color: #93c5fd;
   margin-left: 4px;
 }
+/* Mobile & Small Screen Optimization */
+@media (max-width: 768px) {
+  #hud-top {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 5px;
+  }
+
+  .brand {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+
+  #compass-badge, #fov-badge, #twilight-badge {
+    font-size: 11px;
+    padding: 4px 7px;
+  }
+
+  /* Hide twilight badge on very narrow phones to save top-bar space */
+  #twilight-badge {
+    display: none;
+  }
+
+  #search-input {
+    width: 155px;
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+
+  #info-card {
+    top: auto;
+    bottom: 92px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+  }
+
+  #object-info, #moon-panel, #meteor-panel {
+    min-width: 210px;
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+
+  #hud-bottom {
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    padding: 6px 8px;
+    gap: 5px;
+    max-height: 78px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .control-group {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  button, select {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+}
