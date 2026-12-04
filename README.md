@@ -14,7 +14,7 @@
   </defs>
   <rect width="760" height="210" rx="22" fill="url(#sky)"/>
   <g fill="#e2e8f0">
-    <circle cx="38" cy="46" r="1.2"/><circle cx="94" cy="74" r="1"/><circle cx="142" cy="31" r="1.5"/><circle cx="211" cy="62" r="1"/><circle cx="273" cy="35" r="1.2"/><circle cx="348" cy="58" r="1"/><circle cx="431" cy="29" r="1.4"/><circle cx="502" cy="67" r="1"/><circle cx="586" cy="38" r="1.3"/><circle cx="664" cy="72" r="1"/><circle cx="718" cy="35" r="1.5"/><circle cx="69" cy="142" r="1"/><circle cx="125" cy="174" r="1.3"/><circle cx="196" cy="126" r="1"/><circle cx="259" cy="158" r="1.4"/><circle cx="626" cy="155" r="1.2"/><circle cx="695" cy="125" r="1"/>
+    <circle cx="38" cy="46" r="1.2"/><circle cx="94" cy="74" r="1"/><circle cx="142" cy="31" r="1.5"/><circle cx="211" cy="62" r="1"/><circle cx="273" cy="35" r="1.2"/><circle cx="348" cy="58" r="1.4"/><circle cx="408" cy="32" r="1"/><circle cx="467" cy="68" r="1.3"/><circle cx="522" cy="39" r="1"/><circle cx="586" cy="71" r="1.4"/><circle cx="648" cy="34" r="1"/><circle cx="711" cy="57" r="1.3"/><circle cx="74" cy="126" r="1"/><circle cx="181" cy="112" r="1.2"/><circle cx="292" cy="125" r="1"/><circle cx="402" cy="111" r="1.3"/><circle cx="575" cy="143" r="1"/><circle cx="681" cy="119" r="1.4"/><circle cx="730" cy="158" r="1"/> 
   </g>
   <g fill="#38bdf8"><circle cx="126" cy="102" r="2.2"/><circle cx="610" cy="112" r="2.2"/><circle cx="337" cy="155" r="1.8"/></g>
   <g fill="#c084fc"><circle cx="223" cy="184" r="1.8"/><circle cx="548" cy="177" r="1.8"/><circle cx="488" cy="96" r="1.5"/></g>
@@ -25,13 +25,11 @@
   <circle cx="380" cy="184" r="20" fill="none" stroke="#facc15" stroke-width="1.5" opacity="0.35"/>
 </svg>
 
-# <img src="public/icon.svg" align="center" hieght="60" width="60"> Planetarious
+# <img src="public/icon.svg" align="center" height="60" width="60"> Planetarious
 
 ### Look up, explore the sky, and discover the universe around you.
 
-[![🌐 Open Planetarious](https://img.shields.io/badge/🌐-Open%20Planetarious-38bdf8?style=for-the-badge)](https://planetarious.github.io/)
-[![⚡ Built with Vite](https://img.shields.io/badge/⚡-Built%20with%20Vite-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-[![🟦 TypeScript](https://img.shields.io/badge/🟦-TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![🌐 Open Planetarious](https://img.shields.io/badge/🌐-Open%20Planetarious-38bdf8?style=for-the-badge)](https://planetarious.github.io/) [![⚡ Built with Vite](https://img.shields.io/badge/⚡-Built%20with%20Vite-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/) [![🟦 TypeScript](https://img.shields.io/badge/🟦-TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 </div>
 
@@ -39,7 +37,7 @@
 
 ## ✨ The Experience
 
-**Planetarious** is a full-screen, browser-based sky map that brings an observatory to any device. Explore stars, constellations, planets, meteor radiants, deep-sky objects, and the Moon and Sun while traveling through time.
+**Planetarious** is a full-screen, browser-based sky map that brings an observatory to any device. Explore stars, constellations, planets, meteor radiants, deep-sky objects, and the Moon and Sun with a location-aware, atmosphere-aware view of the night sky.
 
 > 🛰️ No telescope, account, or installation is required for the live experience.
 
@@ -78,7 +76,7 @@
 
 ### ☀️ Atmosphere-aware rendering
 
-The canvas adapts to the current date, observing location, daylight level, and twilight stage. It also includes dynamic horizons, compass directions, FOV readouts, an animated Moon, and adjustable display layers.
+The canvas adapts to the current date, observing location, daylight level, and twilight stage. It also includes dynamic horizons, compass directions, field-of-view readouts, an animated Moon, and adjustable viewing controls.
 
 ---
 
@@ -105,8 +103,8 @@ The canvas adapts to the current date, observing location, daylight level, and t
 ## 🛠️ Built With
 
 - 🟦 **TypeScript** — calculations and application behavior
-- 🎨 **HTML Canvas** — real-time sky rendering
-- 💅 **CSS** — controls, panels, and the responsive HUD
+- 🎨 **HTML** — canvas and user-interface structure
+- 💅 **CSS** — controls, panels, and responsive presentation
 - ⚡ **Vite** — development and optimized static builds
 - 🚀 **GitHub Actions** — automated GitHub Pages deployment
 
@@ -155,11 +153,16 @@ npm run preview
 ```text
 Planetarious/
 ├── .github/workflows/deploy.yml  🚀 Pages deployment
+├── public/
+│   ├── icon.svg                  🪐 Project icon
+│   ├── planetarious.js           🌐 Public JavaScript
+│   └── docs/                     📚 Documentation assets
 ├── src/
 │   ├── astro.ts                  🧮 Astronomy and projection math
 │   ├── catalog.ts                ⭐ Stars and constellation data
 │   ├── main.ts                   🎮 Rendering and interactions
-│   └── style.css                 🎨 Interface styling
+│   ├── style.css                 🎨 Interface styling
+│   └── textures.ts               🪐 Planet texture generation
 ├── index.html                    🏠 Canvas and HUD structure
 ├── package.json                  📦 Scripts and dependencies
 ├── tsconfig.json                 🟦 TypeScript configuration
@@ -187,11 +190,11 @@ Planetarious/
 A push to `main` automatically:
 
 1. 📥 Checks out the repository
-2. 🟢 Configures Node.js
+2. 🟢 Configures Node.js 20
 3. 📦 Installs dependencies
 4. 🧪 Typechecks and builds the project
-5. 📤 Uploads `dist/`
-6. 🚀 Deploys it to GitHub Pages
+5. 📤 Uploads `dist/` as a Pages artifact
+6. 🚀 Deploys the site to GitHub Pages
 
 The workflow can also be started manually from the **Actions** tab.
 
@@ -213,7 +216,7 @@ Bug reports, accessibility ideas, UI improvements, astronomy enhancements, and n
 
 ## 📜 License
 
-No license has been specified for this repository yet. Please check with the repository owner before reusing or distributing the project. ⚖️
+Planetarious is available under the [MIT License](LICENSE). ⚖️
 
 ---
 
