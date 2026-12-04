@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planetarious.js — Live Library Tester</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #03060c;
+        color: #e2e8f0;
+        font-family: system-ui, -apple-system, sans-serif;
+        line-height: 1.5;
+        padding: 24px 16px 60px;
+      }
+      .container {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+        margin-bottom: 24px;
+      }
+      h1 {
+        font-size: 22px;
+        color: #7dd3fc;
+        letter-spacing: 0.04em;
+      }
+      .nav-links {
+        display: flex;
+        gap: 10px;
+      }
+      a.btn {
+        background: rgba(14, 116, 144, 0.7);
+        color: #f0f9ff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 7px 14px;
+        border-radius: 8px;
+        border: 1px solid #38bdf8;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        padding: 12px 16px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        font-size: 13px;
+      }
+      input[type="number"] {
+        width: 80px;
+        background: #090f1d;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        color: #f8fafc;
+        padding: 5px 8px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      button {
+        background: rgba(30, 41, 59, 0.9);
+        color: #e2e8f0;
+        border: 1px solid rgba(56, 189, 248, 0.4);
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: rgba(14, 116, 144, 0.6);
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+      .card {
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+      .card h2 {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #94a3b8;
+        margin-bottom: 6px;
+      }
+      .card .value {
+        font-size: 18px;
+        font-weight: 700;
+        color: #f8fafc;
+      }
+      .card .sub {
+        font-size: 12px;
+        color: #7dd3fc;
+        margin-top: 4px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 10px;
+        overflow: hidden;
+        font-size: 13px;
+      }
+      th, td {
+        text-align: left;
+        padding: 11px 14px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+      th {
+        background: rgba(10, 16, 28, 0.9);
+        color: #7dd3fc;
+        font-weight: 600;
+      }
+      .visible-yes {
+        color: #4ade80;
+        font-weight: 600;
+      }
+      .visible-no {
+        color: #94a3b8;
+      }
+      pre {
+        margin-top: 24px;
+        background: #090f1d;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        padding: 14px;
+        border-radius: 10px;
+        font-size: 12px;
+        color: #a5f3fc;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🧪 Planetarious.js Live Library Tester</h1>
+        <div class="nav-links">
+          <a class="btn" href="./docs/">📖 Docs</a>
+          <a class="btn" href="./">🔭 Full Planetarium</a>
+        </div>
+      </header>
+
+      <div class="controls">
+        <label>Latitude: <input id="lat" type="number" step="0.1" value="53.2" /></label>
+        <label>Longitude: <input id="lon" type="number" step="0.1" value="-105.7" /></label>
+        <button id="btn-gps">📍 Use My GPS</button>
+        <button id="btn-refresh">🔄 Refresh Now</button>
+        <span id="lib-version" style="margin-left: auto; color: #94a3b8;"></span>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h2>Sky & Twilight Status</h2>
+          <div class="value" id="twilight-stage">—</div>
+          <div class="sub" id="sidereal-time">LST: —</div>
+        </div>
+        <div class="card">
+          <h2>Moon Phase</h2>
+          <div class="value" id="moon-phase">—</div>
+          <div class="sub" id="moon-details">—</div>
+        </div>
+        <div class="card">
+          <h2>Julian Date (UTC)</h2>
+          <div class="value" id="julian-date">—</div>
+          <div class="sub" id="utc-clock">—</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Solar System Body</th>
+            <th>Altitude</th>
+            <th>Azimuth & Direction</th>
+            <th>Magnitude</th>
+            <th>Horizon Status</th>
+          </tr>
+        </thead>
+        <tbody id="bodies-table"></tbody>
+      </table>
+
+      <pre id="code-sample">// Loading Planetarious.js example...</pre>
+    </div>
+
+    <script type="module">
+      import {
+        VERSION,
+        observeSky,
+        getCompassDirection
+      } from './planetarious.js';
+
+      const latInput = document.getElementById('lat');
+      const lonInput = document.getElementById('lon');
+      document.getElementById('lib-version').textContent = `planetarious.js v${VERSION}`;
+
+      function updateDashboard() {
+        const lat = parseFloat(latInput.value) || 0;
+        const lon = parseFloat(lonInput.value) || 0;
+        const now = new Date();
+
+        // Run the library's main observation helper
+        const sky = observeSky({ lat, lon, date: now });
+
+        document.getElementById('twilight-stage').textContent = sky.twilight.stage;
+        document.getElementById('sidereal-time').textContent =
+          `Local Sidereal Time: ${sky.localSiderealTime.toFixed(2)} hrs`;
+
+        document.getElementById('moon-phase').textContent =
+          `${sky.moonPhase.phaseName} (${sky.moonPhase.illumination}%)`;
+        document.getElementById('moon-details').textContent =
+          `Lunar Age: ${sky.moonPhase.ageDays.toFixed(1)} days • ${sky.moonPhase.isWaxing ? 'Waxing' : 'Waning'}`;
+
+        document.getElementById('julian-date').textContent = sky.julianDate.toFixed(4);
+        document.getElementById('utc-clock').textContent = now.toUTCString();
+
+        const tbody = document.getElementById('bodies-table');
+        tbody.innerHTML = '';
+
+        for (const body of sky.bodies) {
+          const isUp = body.alt > 0;
+          const dir = getCompassDirection(body.az);
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${body.name}</strong></td>
+            <td>${body.alt.toFixed(1)}°</td>
+            <td>${body.az.toFixed(1)}° (${dir})</td>
+            <td>${body.mag.toFixed(1)}</td>
+            <td class="${isUp ? 'visible-yes' : 'visible-no'}">
+              ${isUp ? 'Above Horizon' : 'Below Horizon'}
+            </td>
+          `;
+          tbody.appendChild(tr);
+        }
+
+        document.getElementById('code-sample').textContent =
+`import { observeSky, getCompassDirection } from 'https://github.io';
+
+const sky = observeSky({ lat: ${lat}, lon: ${lon} });
+console.log(sky.moonPhase.phaseName, sky.twilight.stage);`;
+      }
+
+      document.getElementById('btn-refresh').addEventListener('click', updateDashboard);
+      latInput.addEventListener('change', updateDashboard);
+      lonInput.addEventListener('change', updateDashboard);
+
+      document.getElementById('btn-gps').addEventListener('click', () => {
+        if (!navigator.geolocation) return;
+        navigator.geolocation.getCurrentPosition((pos) => {
+          latInput.value = pos.coords.latitude.toFixed(2);
+          lonInput.value = pos.coords.longitude.toFixed(2);
+          updateDashboard();
+        });
+      });
+
+      updateDashboard();
+      setInterval(updateDashboard, 5000);
+    </script>
+  </body>
+</html>
