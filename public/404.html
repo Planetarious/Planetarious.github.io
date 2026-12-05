@@ -1,80 +1,291 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>404 — Lost in Space | Planetarious</title>
-    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-    <style>
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Lost in Space | Planetarious</title>
+  <style>
+    :root {
+      --bg-deep: #050814;
+      --bg-nebula: #0c142c;
+      --accent-cyan: #38bdf8;
+      --accent-purple: #818cf8;
+      --accent-amber: #fbbf24;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 35%, var(--bg-nebula) 0%, var(--bg-deep) 75%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    /* Subtle starfield canvas */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .brand-tag {
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      opacity: 0.85;
+      font-weight: 600;
+    }
+
+    /* Main Hero SVG ("Lost in space" + "Wrong star explorer") */
+    .hero-svg {
+      width: 100%;
+      max-width: 620px;
+      height: auto;
+      filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.25));
+    }
+
+    /* 404 Row with Rocket SVG + 404 + Not Found SVG */
+    .error-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+      margin: 0.5rem 0;
+    }
+
+    .side-svg {
+      width: 110px;
+      height: 110px;
+      flex-shrink: 0;
+    }
+
+    .rocket-float {
+      animation: floatRocket 4s ease-in-out infinite;
+    }
+
+    .radar-pulse {
+      animation: pulseRadar 3s ease-in-out infinite;
+    }
+
+    .code-404 {
+      font-size: clamp(4.5rem, 11vw, 7.5rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      background: linear-gradient(135deg, #ffffff 20%, var(--accent-cyan) 65%, var(--accent-purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px rgba(56, 189, 248, 0.2);
+      user-select: none;
+    }
+
+    .coordinates {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-home {
+      margin-top: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #050814;
+      background: var(--accent-cyan);
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-home:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.65);
+    }
+
+    @keyframes floatRocket {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    @keyframes pulseRadar {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    @media (max-width: 540px) {
+      .error-row {
+        gap: 1rem;
       }
-      body {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: radial-gradient(circle at 50% 40%, #0f1e3d 0%, #03060c 100%);
-        color: #e2e8f0;
-        font-family: system-ui, -apple-system, sans-serif;
-        text-align: center;
-        padding: 24px;
+      .side-svg {
+        width: 82px;
+        height: 82px;
       }
-      .card {
-        max-width: 460px;
-        background: rgba(10, 16, 28, 0.85);
-        border: 1px solid rgba(56, 189, 248, 0.35);
-        border-radius: 16px;
-        padding: 36px 28px;
-        backdrop-filter: blur(10px);
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      }
-      .code {
-        font-size: 64px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        color: #7dd3fc;
-        line-height: 1;
-        margin-bottom: 12px;
-      }
-      h1 {
-        font-size: 20px;
-        margin-bottom: 10px;
-        color: #f8fafc;
-      }
-      p {
-        font-size: 14px;
-        line-height: 1.5;
-        color: #94a3b8;
-        margin-bottom: 24px;
-      }
-      a.btn {
-        display: inline-block;
-        background: rgba(14, 116, 144, 0.75);
-        color: #f0f9ff;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 14px;
-        padding: 10px 20px;
-        border-radius: 8px;
-        border: 1px solid #38bdf8;
-        transition: background 0.15s;
-      }
-      a.btn:hover {
-        background: rgba(14, 116, 144, 1);
-      }
-    </style>
-  </head>
-  <body>
-    <div class="card">
-      <div class="code">404</div>
-      <h1>Oops! That star isn't on our sky chart.</h1>
-      <p>
-        The page you are looking for doesn't exist or drifted below the observable horizon.
-      </p>
-      <a class="btn" href="/">🔭 Return to Planetarious</a>
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <main class="container">
+    <div class="brand-tag">PLANETARIOUS</div>
+
+    <!-- Top SVG: "Lost in space" + small text "Wrong star explorer" -->
+    <svg class="hero-svg" viewBox="0 0 640 155" fill="none" xmlns="http://w3.org" role="img" aria-label="Lost in space — Wrong star explorer">
+      <defs>
+        <linearGradient id="spaceTextGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#f8fafc" />
+          <stop offset="50%" stop-color="#bae6fd" />
+          <stop offset="100%" stop-color="#c7d2fe" />
+        </linearGradient>
+      </defs>
+
+      <!-- Decorative Orbit Arc -->
+      <path d="M 70 118 Q 320 148 570 118" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 6" fill="none" />
+      <circle cx="70" cy="118" r="3" fill="#38bdf8" />
+      <circle cx="570" cy="118" r="3" fill="#818cf8" />
+
+      <!-- Twinkling Stars -->
+      <path d="M115 24 L117 30 L123 32 L117 34 L115 40 L113 34 L107 32 L113 30 Z" fill="#fbbf24" opacity="0.9" />
+      <path d="M528 20 L529.5 25 L534.5 26.5 L529.5 28 L528 33 L526.5 28 L521.5 26.5 L526.5 25 Z" fill="#38bdf8" opacity="0.9" />
+      <circle cx="165" cy="18" r="2" fill="#94a3b8" />
+      <circle cx="485" cy="36" r="2" fill="#94a3b8" />
+
+      <!-- Main Title: Lost in space -->
+      <text x="320" y="72" text-anchor="middle" fill="url(#spaceTextGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="54" font-weight="800" letter-spacing="1.5">
+        Lost in space
+      </text>
+
+      <!-- Subtitle: Wrong star explorer -->
+      <text x="320" y="106" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" letter-spacing="3.5">
+        WRONG STAR, EXPLORER
+      </text>
+    </svg>
+
+    <!-- Middle Row: [Rocket SVG]  404  [Not Found SVG] -->
+    <div class="error-row">
+      <!-- Left SVG: Rocket -->
+      <svg class="side-svg rocket-float" viewBox="0 0 120 120" fill="none" xmlns="http://w3.org" role="img" aria-label="Space Rocket">
+        <!-- Exhaust Flame -->
+        <path d="M44 86 C38 98, 30 105, 24 108 C33 106, 43 100, 50 92 Z" fill="#f97316" />
+        <path d="M46 86 C42 94, 37 99, 32 102 C38 100, 44 96, 49 90 Z" fill="#fbbf24" />
+        <!-- Fins -->
+        <path d="M45 64 L28 74 L36 84 L48 76 Z" fill="#38bdf8" />
+        <path d="M68 87 L58 104 L48 96 L56 84 Z" fill="#38bdf8" />
+        <!-- Rocket Body -->
+        <path d="M88 32 C72 34, 52 48, 42 74 L58 90 C84 80, 98 60, 100 44 C101 36, 96 31, 88 32 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+        <!-- Nose Cone -->
+        <path d="M88 32 C81 33, 74 36, 68 41 L91 64 C96 58, 99 51, 100 44 C101 36, 96 31, 88 32 Z" fill="#ef4444" />
+        <!-- Porthole Window -->
+        <circle cx="67" cy="65" r="10" fill="#0f172a" stroke="#38bdf8" stroke-width="3" />
+        <circle cx="64" cy="62" r="2.5" fill="#bae6fd" opacity="0.8" />
+      </svg>
+
+      <!-- Center Classic 404 -->
+      <div class="code-404">404</div>
+
+      <!-- Right SVG: Not Found (Uncharted Planet & Signal Loss) -->
+      <svg class="side-svg radar-pulse" viewBox="0 0 120 120" fill="none" xmlns="http://w3.org" role="img" aria-label="Not Found">
+        <!-- Outer Dashed Orbit -->
+        <circle cx="60" cy="54" r="38" stroke="#818cf8" stroke-width="2" stroke-dasharray="6 5" opacity="0.7" />
+        <!-- Planet Sphere -->
+        <circle cx="60" cy="54" r="24" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5" />
+        <!-- Planet Ring -->
+        <ellipse cx="60" cy="54" rx="44" ry="11" transform="rotate(-22 60 54)" stroke="#fbbf24" stroke-width="2.5" fill="none" />
+        <!-- Question / Missing Target Crosshair -->
+        <line x1="53" y1="47" x2="67" y2="61" stroke="#f87171" stroke-width="3" stroke-linecap="round" />
+        <line x1="67" y1="47" x2="53" y2="61" stroke="#f87171" stroke-width="3" stroke-linecap="round" />
+        <!-- NOT FOUND Label -->
+        <rect x="20" y="96" width="80" height="18" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1" />
+        <text x="60" y="108" text-anchor="middle" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1.2">
+          NOT FOUND
+        </text>
+      </svg>
     </div>
-  </body>
+
+    <div class="coordinates">
+      RA 00h 00m 00s • Dec +00° 00′ 00″ • Sector Uncharted
+    </div>
+
+    <a href="https://github.io" class="btn-home">
+      <span>🧭</span> Return to Planetarium
+    </a>
+  </main>
+
+  <script>
+    // Lightweight twinkling starfield matching Planetarious aesthetic
+    const canvas = document.getElementById("starfield");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 140 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.5 + 0.3,
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.004
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        s.alpha += s.speed;
+        const opacity = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.75;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(226, 232, 240, ${opacity})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    draw();
+  </script>
+</body>
 </html>
